@@ -2,6 +2,12 @@
 #include <fstream>
 using namespace std;
 
+struct menuItem
+{
+    string menuItem;
+    double price;
+};
+
 int main()
 {
     string menuLine;
@@ -13,9 +19,18 @@ int main()
         return 1;
     }
 
+    getline(menuFile, menuLine);
     while (getline(menuFile, menuLine))
     {
-        cout << menuLine << endl;
+
+        int lastSpaceIndex = menuLine.find_last_of(" \t");
+        string nameWithSpaces = menuLine.substr(0, lastSpaceIndex);
+        int lastSymbolIndex = nameWithSpaces.find_last_not_of(" \t");
+        string name = nameWithSpaces.substr(0, lastSymbolIndex + 1);
+        double price = stod(menuLine.substr(lastSpaceIndex));
+
+        cout << name << endl;
+        cout << price << endl;
     }
 
     menuFile.close();
