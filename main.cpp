@@ -8,16 +8,15 @@ struct MenuItem
     double price;
 };
 
-int main()
+int getData(MenuItem menuList[])
 {
     string menuLine;
     ifstream menuFile("menu.txt");
-    MenuItem menuList[9];
 
     if (menuFile.fail())
     {
         cout << "Failed to open file!" << endl;
-        return 1;
+        return 0;
     }
 
     int index = 0;
@@ -34,12 +33,20 @@ int main()
         menuList[index].price = price;
         index++;
     }
+    menuFile.close();
 
-    for (int i = 0; i < index; i++)
+    return index;
+}
+
+int main()
+{
+    MenuItem menuList[9];
+    int count = getData(menuList);
+
+    for (int i = 0; i < count; i++)
     {
         cout << menuList[i].name << endl;
         cout << menuList[i].price << endl;
     }
-    menuFile.close();
     return 0;
 }
