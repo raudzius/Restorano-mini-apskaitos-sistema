@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <iomanip>
 using namespace std;
 
 struct MenuItem
@@ -20,7 +21,7 @@ int getData(MenuItem menuList[])
     }
 
     int index = 0;
-    getline(menuFile, menuLine);
+    getline(menuFile, menuLine); // skip header
     while (getline(menuFile, menuLine))
     {
         int lastSpaceIndex = menuLine.find_last_of(" \t");
@@ -38,15 +39,32 @@ int getData(MenuItem menuList[])
     return index;
 }
 
+void showMenu(MenuItem menuList[], int count)
+{
+    cout << fixed << setprecision(2); // display prices with 2 decimal points
+
+    for (int i = 0; i < count; i++)
+    {
+        cout << i + 1 << ". " << setw(40) << left << menuList[i].name << " " << menuList[i].price << "€" << endl;
+    }
+}
+
 int main()
 {
     MenuItem menuList[9];
     int count = getData(menuList);
 
-    for (int i = 0; i < count; i++)
+    cout << "Sveiki atvykę į restoraną „Niam Niam“" << endl
+         << endl;
+
+    showMenu(menuList, count);
+
+    while (true)
     {
-        cout << menuList[i].name << endl;
-        cout << menuList[i].price << endl;
+        int number;
+        cout << "Pasirinkite patiekalo numeri (0 - baigti): ";
+        cin >> number;
     }
+
     return 0;
 }
