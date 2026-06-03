@@ -52,18 +52,33 @@ void showMenu(MenuItem menuList[], int count)
 int main()
 {
     MenuItem menuList[9];
+    int chosenQuantities[9] = {0};
     int count = getData(menuList);
 
-    cout << "Sveiki atvykę į restoraną „Niam Niam“" << endl
-         << endl;
+    cout << "Sveiki atvykę į restoraną „Niam Niam“\n";
 
     showMenu(menuList, count);
 
     while (true)
     {
-        int number;
+        int chosenDishNumber;
         cout << "Pasirinkite patiekalo numeri (0 - baigti): ";
-        cin >> number;
+        cin >> chosenDishNumber;
+
+        if (chosenDishNumber == 0)
+            break;
+
+        if (chosenDishNumber < 1 || chosenDishNumber > count)
+        {
+            cout << "Neteisingas pasirinkimas!\n";
+            continue;
+        }
+
+        int chosenQuantity;
+        cout << "Kiekis: ";
+        cin >> chosenQuantity;
+
+        chosenQuantities[chosenDishNumber - 1] += chosenQuantity;
     }
 
     return 0;
